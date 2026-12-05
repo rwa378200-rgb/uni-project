@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
      <script src="https://kit.fontawesome.com/650dc49e40.js"></script>
+     <script src="search.js" defer></script>
     <link rel="stylesheet" href="CSS/style.css">
 </head>
 <body>
@@ -77,5 +78,41 @@
                 <h3>How to lose a guy in 10days</h3></div>
         
     </sectin>
+    <script>
+const ids = {
+  "avatar":"avatar",
+  "the fault in our stars":"fault",
+  "harry potter":"harry",
+  "divergent":"divergent",
+  "la la land":"lalaland",
+  "the maze runner":"maze",
+  "elemental":"elemental",
+  "zootopia":"zootopia",
+  "five feet apart":"fivefeet",
+  "interstellar":"interstellar",
+  "me before you":"mebeforeyou",
+  "enola holmes":"enola",
+  "coco":"coco",
+  "the beauty and the beast":"beautybeast",
+  "brave":"brave",
+  "soul":"soul",
+  "twilight":"twilight",
+  "luca":"luca",
+  "loca":"luca",
+  "the proposal":"proposal",
+  "titanic":"titanic",
+  "how to lose a guy in 10days":"howtolose"
+};
+
+document.querySelectorAll('.trendcont').forEach(card => {
+  const name = card.querySelector('h3').textContent.trim().toLowerCase();
+  const id = ids[name];
+  if (!id) return;
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', () => {
+    location.href = 'desc.html?id=' + id;
+  });
+});
+</script>
 </body>
 </html>

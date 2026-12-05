@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVerse | My List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="navbar">
+      <a class="logo" href="#" aria-label="CineVerse home">Cine<span>Verse</span></a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../index.html">Home</a>
+<a href="../../Movies-Website/Rodina page/index.html">Movies</a>
+<a href="../../Reempage/project.html2.html">Series</a>
+<a href="index.html" class="active">My List</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <button class="profile-button" aria-label="Profile">U</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+          <h1>My List</h1>
+          <p class="subtitle">Your favorite movies, all in one place.</p>
+        </div>
+        <div class="saved-count"><span id="movie-count">8</span> titles saved</div>
+      </div>
+
+      <section class="movie-grid" id="movie-grid" aria-label="Saved movies">
+        <article class="movie-card">
+          <div class="poster poster-interstellar">
+            <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar movie poster">
+            <button class="remove-button" aria-label="Remove Interstellar" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>Interstellar</h2><p>2014 <span>•</span> Sci-Fi</p></div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster poster-dark-knight">
+            <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight movie poster">
+            <button class="remove-button" aria-label="Remove The Dark Knight" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>The Dark Knight</h2><p>2008 <span>•</span> Action</p></div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster poster-joker">
+            <img src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg" alt="Joker movie poster">
+            <button class="remove-button" aria-label="Remove Joker" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>Joker</h2><p>2019 <span>•</span> Drama</p></div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster poster-avengers">
+            <img src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers Endgame movie poster">
+            <button class="remove-button" aria-label="Remove Avengers Endgame" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>Avengers: Endgame</h2><p>2019 <span>•</span> Action</p></div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster poster-martian">
+            <img src="the-martian.jpeg" alt="The Martian movie poster">
+            <button class="remove-button" aria-label="Remove The Martian" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>The Martian</h2><p>2015 <span>•</span> Adventure</p></div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster poster-inception">
+            <img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception movie poster">
+            <button class="remove-button" aria-label="Remove Inception" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>Inception</h2><p>2010 <span>•</span> Sci-Fi</p></div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster poster-deadpool">
+            <img src="Deadpool.jpeg" alt="Deadpool movie poster">
+            <button class="remove-button" aria-label="Remove Deadpool" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>Deadpool</h2><p>2016 <span>•</span> Comedy</p></div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster poster-gladiator">
+            <img src="https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg" alt="Gladiator movie poster">
+            <button class="remove-button" aria-label="Remove Gladiator" title="Remove from My List">×</button>
+          </div>
+          <div class="movie-info"><h2>Gladiator</h2><p>2000 <span>•</span> Drama</p></div>
+        </article>
+      </section>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon">＋</div>
+        <h2>Your list is waiting</h2>
+        <p>Save movies you love and they’ll show up here.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const grid = document.getElementById('movie-grid');
+    const count = document.getElementById('movie-count');
+    const emptyState = document.getElementById('empty-state');
+
+    grid.addEventListener('click', (event) => {
+      const removeButton = event.target.closest('.remove-button');
+      if (!removeButton) return;
+      removeButton.closest('.movie-card').remove();
+      const remaining = grid.querySelectorAll('.movie-card').length;
+      count.textContent = remaining;
+      if (remaining === 0) {
+        grid.hidden = true;
+        emptyState.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

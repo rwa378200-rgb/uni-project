@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#05050f; color:#fff; font-family: Arial, sans-serif; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:20px; max-width:1100px; margin:0 auto; }
+  .top a, .top button { color:#f5c518; text-decoration:none; font-size:17px; background:none; border:1px solid #f5c518; padding:8px 16px; border-radius:8px; cursor:pointer; }
+  .top a { border:none; padding:0; }
+  .wrap { max-width:1100px; margin:0 auto; padding:10px 20px 50px; display:flex; gap:35px; flex-wrap:wrap; }
+  .poster { width:300px; max-width:100%; border-radius:14px; align-self:flex-start; box-shadow:0 10px 40px rgba(245,197,24,.15); }
+  .info { flex:1; min-width:280px; }
+  h1 { margin:0 0 8px; font-size:34px; }
+  .meta { color:#f5c518; margin-bottom:18px; }
+  .label { color:#f5c518; font-weight:bold; margin:20px 0 6px; }
+  .desc { line-height:1.9; font-size:17px; color:#ddd; margin:0; }
+  .cast { display:flex; flex-wrap:wrap; gap:8px; }
+  .cast span { background:#16162a; padding:6px 14px; border-radius:20px; font-size:14px; }
+  video { width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; margin-top:8px; }
+  .nov { margin-top:8px; background:#10101e; padding:25px; border-radius:12px; text-align:center; }
+  .nov a { display:inline-block; margin-top:10px; background:#f5c518; color:#000; padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" id="back">رجوع →</a>
+  <button id="langBtn">English</button>
+</div>
+<div class="wrap" id="movie"></div>
+
+<script>
+const movies = {
+  avatar: {
+    title:"Avatar: Fire and Ash", img:"images/Avatar_ Fire And Ash (01_01_2026).jpeg", year:2025,
+    genre:{en:"Sci-Fi • Adventure",ar:"خيال علمي • مغامرة"}, director:"James Cameron",
+    cast:["Sam Worthington","Zoe Saldaña","Sigourney Weaver","Stephen Lang","Oona Chaplin","Kate Winslet","Cliff Curtis"],
+    en:"Jake Sully and Neytiri's family faces a new threat on Pandora when they encounter the aggressive Ash People, a fiery Na'vi clan led by Varang, while Colonel Quaritch returns with his own agenda.",
+    ar:"جيك سولي وعائلته يواجهون تهديدًا جديدًا على باندورا عندما يلتقون بـ«شعب الرماد»، قبيلة ناڤي شرسة بقيادة ڤارانج، بينما يعود الكولونيل كوارتش بأهدافه الخاصة."
+  },
+  fault: {
+    title:"The Fault in Our Stars", img:"images/🃏.jpeg", year:2014,
+    genre:{en:"Drama • Romance",ar:"دراما • رومانسي"}, director:"Josh Boone",
+    cast:["Shailene Woodley","Ansel Elgort","Nat Wolff","Laura Dern","Sam Trammell","Willem Dafoe"],
+    en:"Hazel, a teenager living with cancer, meets Augustus at a support group. Their bond grows into a deep love story that shows how much life can mean even when time is limited.",
+    ar:"هيزل، مراهقة تعيش مع مرض السرطان، تلتقي بأوغسطس في مجموعة دعم. تتحول علاقتهما إلى قصة حب عميقة تُظهر قيمة الحياة حتى عندما يكون الوقت محدودًا."
+  },
+  harry: {
+    title:"Harry Potter and the Philosopher's Stone", img:"images/Harry Potter and the Philosopher's Stone (film 1).jpeg", year:2001,
+    genre:{en:"Fantasy • Adventure",ar:"فانتازيا • مغامرة"}, director:"Chris Columbus",
+    cast:["Daniel Radcliffe","Emma Watson","Rupert Grint","Richard Harris","Maggie Smith","Alan Rickman","Robbie Coltrane"],
+    en:"On his eleventh birthday, Harry discovers he is a wizard and enters Hogwarts School of Witchcraft and Wizardry, where he makes friends and uncovers the mystery of the Philosopher's Stone.",
+    ar:"في عيد ميلاده الحادي عشر يكتشف هاري أنه ساحر ويلتحق بمدرسة هوجورتس للسحر والشعوذة، حيث يكوّن صداقات ويكشف لغز حجر الفيلسوف."
+  },
+  divergent: {
+    title:"Divergent", img:"images/DIVERGENT Review.jpeg", year:2014,
+    genre:{en:"Sci-Fi • Action",ar:"خيال علمي • أكشن"}, director:"Neil Burger",
+    cast:["Shailene Woodley","Theo James","Kate Winslet","Ashley Judd","Jai Courtney","Miles Teller"],
+    en:"In a future Chicago divided into factions based on virtues, Tris discovers she is Divergent and doesn't fit into any single group, which makes her a threat to the system.",
+    ar:"في شيكاغو المستقبلية المقسّمة إلى فصائل حسب الفضائل، تكتشف تريس أنها «مختلفة» ولا تنتمي لفصيل واحد، مما يجعلها خطرًا على النظام."
+  },
+  lalaland: {
+    title:"La La Land", img:"images/download (5).jpeg", year:2016,
+    genre:{en:"Musical • Romance",ar:"موسيقي • رومانسي"}, director:"Damien Chazelle",
+    cast:["Ryan Gosling","Emma Stone","John Legend","Rosemarie DeWitt"],
+    en:"Mia, an aspiring actress, and Sebastian, a jazz pianist, fall in love in Los Angeles while chasing their dreams, and must face what those dreams cost them.",
+    ar:"ميا، ممثلة طموحة، وسيباستيان، عازف جاز، يقعان في الحب في لوس أنجلوس أثناء سعيهما لتحقيق أحلامهما، ويواجهان ثمن هذه الأحلام."
+  },
+  maze: {
+    title:"The Maze Runner", img:"images/download (6).jpeg", year:2014,
+    genre:{en:"Sci-Fi • Thriller",ar:"خيال علمي • إثارة"}, director:"Wes Ball",
+    cast:["Dylan O'Brien","Kaya Scodelario","Will Poulter","Thomas Brodie-Sangster","Ki Hong Lee","Aml Ameen"],
+    en:"Thomas wakes up with no memory in a place called the Glade, surrounded by a giant ever-changing maze. He and the other boys must find a way out.",
+    ar:"يستيقظ توماس بلا ذاكرة في مكان يُدعى «الجليد» تحيط به متاهة عملاقة متغيرة. عليه ورفاقه إيجاد طريق للخروج."
+  },
+  elemental: {
+    title:"Elemental", img:"images/download (7).jpeg", year:2023,
+    genre:{en:"Animation • Family",ar:"أنيميشن • عائلي"}, director:"Peter Sohn",
+    cast:["Leah Lewis","Mamoudou Athie","Ronnie del Carmen","Shila Ommi","Wendi McLendon-Covey"],
+    en:"In Element City, where fire, water, land and air residents live together, fiery Ember meets go-with-the-flow Wade, and their friendship challenges everything she believes.",
+    ar:"في مدينة العناصر حيث يعيش سكان النار والماء والأرض والهواء معًا، تلتقي إمبر النارية بوِيد المرح، وتغيّر صداقتهما كل ما تؤمن به."
+  },
+  zootopia: {
+    title:"Zootopia", img:"images/download (8).jpeg", year:2016,
+    genre:{en:"Animation • Comedy",ar:"أنيميشن • كوميدي"}, director:"Byron Howard, Rich Moore",
+    cast:["Ginnifer Goodwin","Jason Bateman","Idris Elba","Jenny Slate","Nate Torrence","Shakira"],
+    en:"Judy Hopps, the first rabbit police officer, teams up with a fast-talking fox, Nick Wilde, to solve a mystery in a city where animals of every kind live together.",
+    ar:"جودي هوبس، أول أرنبة تعمل شرطية، تتعاون مع الثعلب الماكر نيك وايلد لحل لغز في مدينة تعيش فيها جميع أنواع الحيوانات معًا."
+  },
+  fivefeet: {
+    title:"Five Feet Apart", img:"images/Five Feet Apart.jpeg", year:2019,
+    genre:{en:"Drama • Romance",ar:"دراما • رومانسي"}, director:"Justin Baldoni",
+    cast:["Haley Lu Richardson","Cole Sprouse","Moisés Arias","Kimberly Hébert Gregory","Parminder Nagra"],
+    en:"Stella and Will, two teens with cystic fibrosis, fall in love in a hospital but must stay at least six feet apart. They decide to cut it to five.",
+    ar:"ستيلا وويل، مراهقان مصابان بالتليف الكيسي، يقعان في الحب داخل المستشفى لكن عليهما البقاء على مسافة لا تقل عن ستة أقدام، فيقرران تقليلها إلى خمسة."
+  },
+  interstellar: {
+    title:"Interstellar", img:"images/download (2).jpeg", year:2014,
+    genre:{en:"Sci-Fi • Drama",ar:"خيال علمي • دراما"}, director:"Christopher Nolan",
+    cast:["Matthew McConaughey","Anne Hathaway","Jessica Chastain","Michael Caine","Mackenzie Foy","Matt Damon"],
+    en:"As Earth becomes uninhabitable, a former pilot leads a team of explorers through a wormhole to find a new home for humanity.",
+    ar:"مع تحوّل الأرض إلى مكان غير صالح للعيش، يقود طيار سابق فريقًا من المستكشفين عبر ثقب دودي بحثًا عن موطن جديد للبشرية."
+  },
+  mebeforeyou: {
+    title:"Me Before You", img:"images/me before you - 2016 [image only].jpeg", year:2016,
+    genre:{en:"Drama • Romance",ar:"دراما • رومانسي"}, director:"Thea Sharrock",
+    cast:["Emilia Clarke","Sam Claflin","Janet McTeer","Charles Dance","Matthew Lewis","Jenna Coleman"],
+    en:"Louisa, a quirky young woman, becomes the caregiver of Will, a wealthy man paralysed after an accident. Their bond changes both of their lives.",
+    ar:"لويزا، شابة مرحة، تصبح مقدمة الرعاية لويل، رجل ثري أصيب بالشلل بعد حادث. وتغيّر علاقتهما حياة كل منهما."
+  },
+  enola: {
+    title:"Enola Holmes 2", img:"images/(2022) Enola Holmes 2.jpeg", year:2022,
+    genre:{en:"Mystery • Adventure",ar:"غموض • مغامرة"}, director:"Harry Bradbeer",
+    cast:["Millie Bobby Brown","Henry Cavill","Louis Partridge","Sam Claflin","Helena Bonham Carter","David Thewlis"],
+    en:"Enola Holmes opens her own detective agency and takes on her first official case, the disappearance of a young girl, which leads her into a dangerous conspiracy.",
+    ar:"إينولا هولمز تفتتح وكالة التحري الخاصة بها وتتولى أول قضية رسمية، اختفاء فتاة صغيرة، لتقودها إلى مؤامرة خطيرة."
+  },
+  coco: {
+    title:"Coco", img:"images/Coco (2017).jpeg", year:2017,
+    genre:{en:"Animation • Music",ar:"أنيميشن • موسيقي"}, director:"Lee Unkrich",
+    cast:["Anthony Gonzalez","Gael García Bernal","Benjamin Bratt","Alanna Ubach","Renée Victor","Ana Ofelia Murguía"],
+    en:"Miguel dreams of becoming a musician despite his family's ban on music. He ends up in the Land of the Dead, where he searches for the truth about his family's past.",
+    ar:"ميغيل يحلم بأن يصبح موسيقيًا رغم منع عائلته للموسيقى. ينتهي به الأمر في أرض الموتى حيث يبحث عن حقيقة ماضي عائلته."
+  },
+  beautybeast: {
+    title:"Beauty and the Beast", img:"images/download (9).jpeg", year:2017,
+    genre:{en:"Fantasy • Romance",ar:"فانتازيا • رومانسي"}, director:"Bill Condon",
+    cast:["Emma Watson","Dan Stevens","Luke Evans","Kevin Kline","Josh Gad","Emma Thompson","Ewan McGregor"],
+    en:"Belle, a bright young woman, takes her father's place as a prisoner of a cursed Beast and learns to see the kindness behind his appearance.",
+    ar:"بيل، فتاة ذكية، تحل محل والدها كأسيرة لدى وحش مسحور، وتتعلم أن ترى الطيبة وراء مظهره."
+  }
+};
+
+const T = {
+  ar:{back:"رجوع →",btn:"English",dir:"rtl",desc:"القصة",dirl:"إخراج",cast:"الأبطال",trailer:"الفيديو التعريفي",nov:"ملف الفيديو غير موجود في فولدر videos.",watch:"شاهد التريلر على يوتيوب",nf:"الفيلم غير موجود"},
+  en:{back:"← Back",btn:"العربية",dir:"ltr",desc:"Story",dirl:"Directed by",cast:"Cast",trailer:"Trailer",nov:"Video file not found in the videos folder.",watch:"Watch trailer on YouTube",nf:"Movie not found"}
+};
+
+const id = new URLSearchParams(location.search).get('id');
+const m = movies[id];
+let lang = localStorage.getItem('lang') || 'ar';
+const box = document.getElementById('movie');
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.getElementById('back').textContent = t.back;
+  document.getElementById('langBtn').textContent = t.btn;
+  if(!m){ box.innerHTML = `<h2>${t.nf}</h2>`; return; }
+  document.title = m.title;
+  const q = encodeURIComponent(m.title + " " + m.year + " official trailer");
+  box.innerHTML = `
+    <img class="poster" src="${m.img}" alt="${m.title}">
+    <div class="info">
+      <h1>${m.title}</h1>
+      <div class="meta">${m.year} • ${m.genre[lang]}</div>
+      <div class="label">${t.desc}</div>
+      <p class="desc">${m[lang]}</p>
+      <div class="label">${t.dirl}</div>
+      <p class="desc">${m.director}</p>
+      <div class="label">${t.cast}</div>
+      <div class="cast">${m.cast.map(c=>`<span>${c}</span>`).join('')}</div>
+      <div class="label">${t.trailer}</div>
+      <video controls preload="metadata" poster="${m.img}">
+        <source src="videos/${id}.mp4" type="video/mp4">
+      </video>
+      <div class="nov" style="display:none">
+        <div>${t.nov}</div>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">${t.watch}</a>
+      </div>
+    </div>`;
+  const src = box.querySelector('source');
+  src.addEventListener('error', () => {
+    box.querySelector('video').style.display = 'none';
+    box.querySelector('.nov').style.display = 'block';
+  });
+}
+
+document.getElementById('langBtn').onclick = () => {
+  lang = lang === 'ar' ? 'en' : 'ar';
+  try { localStorage.setItem('lang', lang); } catch(e){}
+  render();
+};
+render();
+</script>
+</body>
+</html>

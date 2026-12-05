@@ -5,6 +5,22 @@
     /* background-color: rgb(1, 1, 22);
     color: aliceblue; */
 }
+body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.trendcont {
+  opacity: 0;
+}
+
+.trendcont.show {
+  animation: appear 0.5s ease both;
+}
+
 html{
     scroll-behavior: smooth;
 }
@@ -27,8 +43,14 @@ body{
     list-style:none;
     display: flex;
 }
-.lists ul li a{
+.lists ul li a,#trend a{
     text-decoration: none;
+    transition: transform 0.5s ease;
+}
+#trend a
+{
+    color: #e5b84a;
+
 }
 #trend a:hover{
     cursor: pointer;
@@ -36,13 +58,32 @@ body{
     transform: translateY(-7px);
 }
 .lists ul li a:hover{
-    border-bottom:2px solid rgb(114, 16, 150);
+    /* border-bottom:2px solid rgb(114, 16, 150); */
     cursor: pointer;
     color: rgb(114, 16, 150);
     transform: translateY(-7px);
 }
 .navcontent span{
     color:rgb(114, 16, 150) ;
+}
+.login-btn {
+    color: white;
+    background: transparent;
+    border: 1.5px solid #8500b5;
+    padding: 9px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #8500b5;
+    box-shadow: 0 0 12px rgba(133, 0, 181, 0.5);
 }
 #hero{
      padding: 100px 40px;
@@ -102,32 +143,56 @@ body{
     padding: 5px;
     color: #fff;
 }
-#trend h2{
-    padding:0 20px;
+.search i {
+    color: #9a9ab0;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
 }
-.trendcontainer{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    padding: 30px 20px;
+
+.search:focus-within i {
+    color: #e5b84a;
 }
-.trendcont img{
-    width: 180px;
-    /* object-fit: cover; */
-    height: 180px;
+.trendcontainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap:10px 30px;
+    padding: 0 10px;
+}
+.trendcont {
     cursor: pointer;
-     transition: 1s ease;
 }
-.trendcont{
-    transition: 5s ease;
+.trendtrend h2{
+    padding-left: 15px;
+    margin-bottom: 20px;
 }
-.trendcont img:hover{
-    transform: translateY(-10px);
+.trendcont img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease;
 }
-.trendcont h3:hover{
-    cursor: pointer;
-    color:rgb(116, 116, 14);
-    transform: translateY(3px);
+
+.trendcont:hover img {
+    transform: scale(1.04);
+}
+
+.trendcont h3 {
+    margin: 12px 2px 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f2f2f7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.3s ease;
+}
+
+.trendcont:hover h3 {
+    color: #e5b84a;
 }
 #about{
     display: flex;
@@ -138,6 +203,9 @@ body{
 #about p{
     width: 75%;
     line-height: 1.5;
+    font-size: 1.05rem;
+    max-width: 480px;
+    color: #d6d6e0;
 }
 #about h2{
     font-size: 40px;
@@ -152,7 +220,12 @@ body{
 .aboutimage img{
     width: 400px;
     height: 400px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     padding: 30px 30px;
+}
+.trendcontainer{
+    padding: 20px 40px;
 }
 .trendtrend{
     display: flex;
@@ -168,4 +241,56 @@ body{
 }
 #trend a{
     padding:0 30px;
+}
+#footer {
+    background: #0a0a14;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 24px 5% 16px;
+    color: #9a9ab0;
+}
+
+.footercontent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#footer h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #f2f2f7;
+}
+
+#footer h2 span {
+    color: #e5b84a;
+}
+
+.footerlinks {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#footer a {
+    color: #9a9ab0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#footer a:hover {
+    color: #e5b84a;
+}
+
+.icons {
+    display: flex;
+    gap: 16px;
+    font-size: 1.2rem;
+}
+
+.copyright {
+    text-align: center;
+    margin: 16px 0 0;
+    font-size: 0.8rem;
 }
